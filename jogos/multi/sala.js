@@ -60,6 +60,7 @@ const Sala = (() => {
     pronta: !!CFG, cria, entra, sai, pessoas, online,
     ouve(f, r) { avisa = f; rede = r }, get dados() { return d }, get uid() { return uid }, get cod() { return cod },
     get dono() { return !!d && d.dono == uid }, get nomeDono() { return d?.gente?.[d.dono]?.n || '' },
+    presenca: on => ref?.child(`gente/${uid}/on`).set(on).catch(() => {}),
     est: e => ref?.child('est').set(JSON.stringify(e)).catch(() => {}),
     resp: (n, q, v) => ref?.child(`resp/${n}/${q}/${uid}`).set(v).catch(() => {})
   };
