@@ -65,6 +65,9 @@ const IMPRO = window.IMPRO = {
 };
 const sobe = () => { scrollTo(0, rolagem); requestAnimationFrame(() => aberto || scrollTo(0, rolagem)) };   // volta para o mesmo ponto da lista
 function mostra(id) {
+  const m = /^(.+)-([A-Z]{4})$/.exec(id), sala = m ? m[2] : ''; if (m) id = m[1];
+  if (id == aberto && sala && sala != IMPRO.sala) aberto = '';
+  IMPRO.sala = sala;
   if (!JOGOS[id]) id = '';
   if (id == aberto) return;
   if (!aberto) rolagem = scrollY;
